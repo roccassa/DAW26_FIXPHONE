@@ -1,4 +1,6 @@
+require('dotenv').config();
 const express = require('express');
+const connectDB = require('./config/database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,6 +13,9 @@ app.get('/api/v1/health', (req, res) => {
   res.json({ ok: true, message: 'FixPhone API funcionando' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+// Conexion a MongoDB y levantamiento del servidor
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Servidor escuchando en http://localhost:${PORT}`);
+  });
 });
