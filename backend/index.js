@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/database');
+const {errorHandler, routeNotFound} = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,6 +13,10 @@ app.use(express.json());
 app.get('/api/v1/health', (req, res) => {
   res.json({ ok: true, message: 'FixPhone API funcionando' });
 });
+
+//Rutas inexistentes y manejo de errores
+app.use(routeNotFound);
+app.use(errorHandler);
 
 // Conexion a MongoDB y levantamiento del servidor
 connectDB().then(() => {
