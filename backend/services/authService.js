@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const { conflict } = require('../utils/httpError');
+const { conflict, unauthorized } = require('../utils/httpError');
 
 const SALT_ROUNDS = 10;
 
@@ -21,4 +22,29 @@ async function register({ nombre, correo, password }) {
   return user;
 }
 
-module.exports = { register };
+//Inicio de sesion
+async function login({ correo, password }) {
+  //El modelo oculta el hash por defecto
+  const user = await User.findOne({ correo: correo.toLowerCase()}).select('+password');
+
+  //Msj para indicar cual fue el fallo
+  if (!user) {
+    throw unauthorized('Correo o contraseña incorrectos');
+  }
+
+  const coincide = await bcrypt.compare(password, user.password);
+  if (!coincide) {
+    throw unauthorized('Correo o contraseña incorrectos');
+  }
+
+  //Se genera un token el cual contiene el id y rol del usuario, con una duracion de 1 hora
+  const token = jwt.sign(
+    { id: user._id, rol: user.rol },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+
+  return { token, user };
+}
+
+module.exports = { register, login };
