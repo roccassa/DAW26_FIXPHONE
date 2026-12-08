@@ -2,6 +2,8 @@ const mongoose = require('mongoose');
 const Orden = require('../models/Orden');
 const { ESTADOS } = Orden;
 const { badRequest, notFound } = require('../utils/httpError');
+const clienteService = require('./clienteService');
+const tecnicoService = require('./tecnicoService');
 
 // Revisa que el id tenga formato válido antes de consultar la base
 const validarId = (id) => {
@@ -79,12 +81,28 @@ const obtenerPorId = async (id) => {
 };
 
 const crear = async (datos) => {
+  // Integridad: 404 si el cliente o el técnico no existen, 409 si el técnico está inactivo
+  await clienteService.obtenerPorId(datos.cliente);
+  await tecnicoService.verificarDisponible(datos.tecnico);
+
   const folio = await generarFolio();
   return Orden.create({ ...datos, folio });
 };
 
 const actualizar = async (id, datos) => {
   validarId(id);
+
+  // Integridad: solo se revisan las referencias que vienen en el body
+  if (datos.cliente || datos.tecnico) {
+    const actual = await obtenerPorId(id);
+    if (datos.cliente) await clienteService.obtenerPorId(datos.cliente);
+    // Solo se exige técnico activo si se cambia de técnico; así una orden vieja
+    // de un técnico que ya se dio de baja todavía se puede editar
+    if (datos.tecnico && datos.tecnico !== String(actual.tecnico)) {
+      await tecnicoService.verificarDisponible(datos.tecnico);
+    }
+  }
+
   const orden = await Orden.findByIdAndUpdate(id, datos, {
     new: true,
     runValidators: true,

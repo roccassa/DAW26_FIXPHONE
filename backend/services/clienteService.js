@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Cliente = require('../models/Cliente');
-const { badRequest, notFound } = require('../utils/httpError');
+const Orden = require('../models/Orden');
+const { badRequest, notFound, conflict } = require('../utils/httpError');
 
 // Revisa que el id tenga formato de ObjectId antes de consultar la base
 const validarId = (id) => {
@@ -46,10 +47,17 @@ const actualizar = async (id, datos) => {
   return cliente;
 };
 
+// Integridad: no se borra un cliente que tenga órdenes, porque esas órdenes
+// quedarían apuntando a un documento que ya no existe
 const eliminar = async (id) => {
-  validarId(id);
-  const cliente = await Cliente.findByIdAndDelete(id);
-  if (!cliente) throw notFound('Cliente no encontrado');
+  const cliente = await obtenerPorId(id); // 400 si el id es inválido, 404 si no existe
+
+  const enUso = await Orden.exists({ cliente: id });
+  if (enUso) {
+    throw conflict('No se puede eliminar el cliente porque tiene órdenes registradas');
+  }
+
+  await Cliente.findByIdAndDelete(id);
   return cliente;
 };
 

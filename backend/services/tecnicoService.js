@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
 const Tecnico = require('../models/Tecnico');
 const { ESPECIALIDADES } = Tecnico;
-const { badRequest, notFound } = require('../utils/httpError');
+const Orden = require('../models/Orden');
+const { badRequest, notFound, conflict } = require('../utils/httpError');
 
 // Revisa que el id tenga formato de ObjectId antes de consultar la base
 const validarId = (id) => {
@@ -64,11 +65,30 @@ const actualizar = async (id, datos) => {
   return tecnico;
 };
 
+// Integridad: no se borra un técnico que tenga órdenes asignadas.
+// Si ya no trabaja en el taller, se edita con activo: false
 const eliminar = async (id) => {
-  validarId(id);
-  const tecnico = await Tecnico.findByIdAndDelete(id);
-  if (!tecnico) throw notFound('Técnico no encontrado');
+  const tecnico = await obtenerPorId(id); // 400 si el id es inválido, 404 si no existe
+
+  const enUso = await Orden.exists({ tecnico: id });
+  if (enUso) {
+    throw conflict(
+      'No se puede eliminar el técnico porque tiene órdenes asignadas; márcalo como inactivo'
+    );
+  }
+
+  await Tecnico.findByIdAndDelete(id);
   return tecnico;
 };
 
-module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };
+// La usa ordenService al crear o editar una orden:
+// 404 si el técnico no existe y 409 si está inactivo
+const verificarDisponible = async (id) => {
+  const tecnico = await obtenerPorId(id);
+  if (!tecnico.activo) {
+    throw conflict(`El técnico ${tecnico.nombre} está inactivo y no puede recibir órdenes`);
+  }
+  return tecnico;
+};
+
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar, verificarDisponible };
