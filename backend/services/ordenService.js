@@ -3,7 +3,7 @@ const Orden = require('../models/Orden');
 require('../models/Cliente');
 require('../models/Tecnico');
 const { ESTADOS } = Orden;
-const { badRequest, notFound } = require('../utils/httpError');
+const { badRequest, notFound, conflict } = require('../utils/httpError');
 const clienteService = require('./clienteService');
 const tecnicoService = require('./tecnicoService');
 
@@ -98,17 +98,21 @@ const crear = async (datos) => {
 const actualizar = async (id, datos) => {
   validarId(id);
 
+  // Sin populate: aquí solo se necesitan el estado y el id del técnico actual
+  const actual = await Orden.findById(id).select('tecnico estado');
+  if (!actual) throw notFound('Orden no encontrada');
+
+  // Regla de negocio: una orden entregada ya se cerró y no se modifica
+  if (actual.estado === 'entregado') {
+    throw conflict('La orden ya fue entregada y no se puede editar');
+  }
+
   // Integridad: solo se revisan las referencias que vienen en el body
-  if (datos.cliente || datos.tecnico) {
-    // Sin populate: aquí solo se necesita el id del técnico actual para compararlo
-    const actual = await Orden.findById(id).select('tecnico');
-    if (!actual) throw notFound('Orden no encontrada');
-    if (datos.cliente) await clienteService.obtenerPorId(datos.cliente);
-    // Solo se exige técnico activo si se cambia de técnico; así una orden vieja
-    // de un técnico que ya se dio de baja todavía se puede editar
-    if (datos.tecnico && datos.tecnico !== String(actual.tecnico)) {
-      await tecnicoService.verificarDisponible(datos.tecnico);
-    }
+  if (datos.cliente) await clienteService.obtenerPorId(datos.cliente);
+  // Solo se exige técnico activo si se cambia de técnico; así una orden vieja
+  // de un técnico que ya se dio de baja todavía se puede editar
+  if (datos.tecnico && datos.tecnico !== String(actual.tecnico)) {
+    await tecnicoService.verificarDisponible(datos.tecnico);
   }
 
   const orden = await Orden.findByIdAndUpdate(id, datos, {
@@ -126,4 +130,32 @@ const eliminar = async (id) => {
   return orden;
 };
 
-module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };
+// Acción de negocio: avanzar el estado de la orden.
+// Solo se permite pasar al estado siguiente de ESTADOS:
+// recibido -> diagnostico -> reparacion -> listo -> entregado
+const cambiarEstado = async (id, nuevoEstado) => {
+  validarId(id);
+  const orden = await Orden.findById(id);
+  if (!orden) throw notFound('Orden no encontrada');
+
+  // 409: la orden ya está cerrada, no es un error del dato enviado sino del estado actual
+  if (orden.estado === 'entregado') {
+    throw conflict('La orden ya fue entregada y no puede cambiar de estado');
+  }
+
+  // 400: el salto no respeta la secuencia (repetir, retroceder o saltarse pasos)
+  const siguiente = ESTADOS[ESTADOS.indexOf(orden.estado) + 1];
+  if (nuevoEstado !== siguiente) {
+    throw badRequest(
+      `Cambio de estado inválido: de "${orden.estado}" solo se puede pasar a "${siguiente}"`
+    );
+  }
+
+  orden.estado = nuevoEstado;
+  await orden.save();
+
+  // Se devuelve con cliente y técnico para que la interfaz no tenga que pedirla otra vez
+  return obtenerPorId(id);
+};
+
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar, cambiarEstado };

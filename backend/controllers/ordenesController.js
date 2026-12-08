@@ -48,4 +48,14 @@ const eliminar = async (req, res, next) => {
   }
 };
 
-module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };
+// PATCH /:id/estado avanza la orden al siguiente estado
+const cambiarEstado = async (req, res, next) => {
+  try {
+    const orden = await ordenService.cambiarEstado(req.params.id, req.body.estado);
+    res.status(200).json(orden);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar, cambiarEstado };

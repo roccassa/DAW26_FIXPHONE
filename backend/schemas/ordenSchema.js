@@ -35,7 +35,12 @@ const actualizarOrdenSchema = Joi.object({
 const cambiarEstadoSchema = Joi.object({
   estado: Joi.string()
     .valid(...ESTADOS)
-    .required(),
+    .required()
+    .messages({
+      'string.base': 'El estado debe ser texto',
+      'any.only': `El estado debe ser uno de: ${ESTADOS.join(', ')}`,
+      'any.required': 'El estado es obligatorio',
+    }),
 });
 
 module.exports = { crearOrdenSchema, actualizarOrdenSchema, cambiarEstadoSchema };
