@@ -20,4 +20,14 @@ async function login(req, res, next) {
     }
 }
 
-module.exports = { register, login };
+//GET 200 usuario de la sesion
+async function me(req, res, next) {
+    try{
+        const user = await authService.me(req.user.id);
+        res.json(user);
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { register, login, me };

@@ -47,4 +47,16 @@ async function login({ correo, password }) {
   return { token, user };
 }
 
-module.exports = { register, login };
+//Usuario de la sesion actual (el id viene del token ya verificado por el middleware auth)
+async function me(id) {
+  const user = await User.findById(id);
+
+  //El token es valido pero el usuario ya no existe en la base
+  if (!user) {
+    throw unauthorized('La sesión ya no es válida');
+  }
+
+  return user;
+}
+
+module.exports = { register, login, me };
