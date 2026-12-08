@@ -1,5 +1,6 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
+const connectDB = require('../config/database');
 const Cliente = require('../models/Cliente');
 const Tecnico = require('../models/Tecnico');
 const Orden = require('../models/Orden');
@@ -44,8 +45,9 @@ const ordenesBase = [
 ];
 
 const seed = async () => {
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log('Conectado a MongoDB');
+  // Misma conexión que el servidor: valida MONGO_URI y usa DNS públicos
+  // para resolver la dirección de Atlas en redes que bloquean esa consulta
+  await connectDB();
 
   // Limpia las colecciones para poder ejecutar el seed varias veces
   await Orden.deleteMany({});
