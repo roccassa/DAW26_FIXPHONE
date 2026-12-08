@@ -100,7 +100,9 @@ const actualizar = async (id, datos) => {
 
   // Integridad: solo se revisan las referencias que vienen en el body
   if (datos.cliente || datos.tecnico) {
-    const actual = await obtenerPorId(id);
+    // Sin populate: aquí solo se necesita el id del técnico actual para compararlo
+    const actual = await Orden.findById(id).select('tecnico');
+    if (!actual) throw notFound('Orden no encontrada');
     if (datos.cliente) await clienteService.obtenerPorId(datos.cliente);
     // Solo se exige técnico activo si se cambia de técnico; así una orden vieja
     // de un técnico que ya se dio de baja todavía se puede editar
