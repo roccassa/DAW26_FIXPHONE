@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const Orden = require('../models/Orden');
+require('../models/Cliente');
+require('../models/Tecnico');
 const { ESTADOS } = Orden;
 const { badRequest, notFound } = require('../utils/httpError');
 const clienteService = require('./clienteService');
@@ -12,10 +14,10 @@ const validarId = (id) => {
   }
 };
 
-
+// Escapa caracteres especiales para usar texto del usuario dentro de una regex
 const escapar = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Genera el siguiente folio: F-0001, F-0002 y asi se va :3
+// Genera el siguiente folio: F-0001, F-0002, ...
 const generarFolio = async () => {
   const ultima = await Orden.findOne().sort({ folio: -1 }).select('folio');
   const siguiente = ultima ? parseInt(ultima.folio.split('-')[1], 10) + 1 : 1;
@@ -25,19 +27,19 @@ const generarFolio = async () => {
 const listar = async (query = {}) => {
   const { search, estado, tecnico, marca } = query;
 
-  // Paginación, page mínimo 1, limit entre 1 y 100 que por defecto son 10
+  // Paginación: page mínimo 1, limit entre 1 y 100 (por defecto 10)
   const page = Math.max(parseInt(query.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(query.limit, 10) || 10, 1), 100);
 
   const filtro = {};
 
-  // Búsqueda por folio o modelo 
+  // Búsqueda por folio o modelo (sin importar mayúsculas)
   if (search && search.trim()) {
     const regex = new RegExp(escapar(search.trim()), 'i');
     filtro.$or = [{ folio: regex }, { modelo: regex }];
   }
 
-  // Filtro 1 estado
+  // Filtro 1: estado
   if (estado) {
     if (!ESTADOS.includes(estado)) {
       throw badRequest(`Estado inválido. Valores permitidos: ${ESTADOS.join(', ')}`);
@@ -45,19 +47,21 @@ const listar = async (query = {}) => {
     filtro.estado = estado;
   }
 
-  // Filtro 2 técnico
+  // Filtro 2: técnico
   if (tecnico) {
     validarId(tecnico);
     filtro.tecnico = tecnico;
   }
 
-  // Filtro 3 marca coincidencia exacta
+  // Filtro 3: marca (coincidencia exacta, sin importar mayúsculas)
   if (marca && marca.trim()) {
     filtro.marca = new RegExp(`^${escapar(marca.trim())}$`, 'i');
   }
 
   const [data, total] = await Promise.all([
     Orden.find(filtro)
+      .populate('cliente', 'nombre telefono correo')
+      .populate('tecnico', 'nombre especialidad activo')
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit),
@@ -75,7 +79,9 @@ const listar = async (query = {}) => {
 
 const obtenerPorId = async (id) => {
   validarId(id);
-  const orden = await Orden.findById(id);
+  const orden = await Orden.findById(id)
+    .populate('cliente', 'nombre telefono correo')
+    .populate('tecnico', 'nombre especialidad activo');
   if (!orden) throw notFound('Orden no encontrada');
   return orden;
 };
