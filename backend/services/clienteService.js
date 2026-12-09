@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Cliente = require('../models/Cliente');
 const Orden = require('../models/Orden');
 const { badRequest, notFound, conflict } = require('../utils/httpError');
+const { regexBusqueda } = require('../utils/busqueda');
 
 // Revisa que el id tenga formato de ObjectId antes de consultar la base
 const validarId = (id) => {
@@ -10,16 +11,14 @@ const validarId = (id) => {
   }
 };
 
-// Escapa los caracteres especiales para usar el texto dentro de una RegExp
-const escapar = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 // Lista los clientes ordenados por nombre.
-// Con ?search= busca por nombre o teléfono (sirve para el select del formulario de Orden)
+// Con ?search= busca por nombre o teléfono, sin importar mayúsculas ni acentos
+// (sirve para el buscador y para el select del formulario de Orden)
 const listar = async (query = {}) => {
   const filtro = {};
 
   if (query.search && query.search.trim()) {
-    const regex = new RegExp(escapar(query.search.trim()), 'i');
+    const regex = regexBusqueda(query.search);
     filtro.$or = [{ nombre: regex }, { telefono: regex }];
   }
 

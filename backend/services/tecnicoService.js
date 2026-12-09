@@ -3,6 +3,7 @@ const Tecnico = require('../models/Tecnico');
 const { ESPECIALIDADES } = Tecnico;
 const Orden = require('../models/Orden');
 const { badRequest, notFound, conflict } = require('../utils/httpError');
+const { regexBusqueda } = require('../utils/busqueda');
 
 // Revisa que el id tenga formato de ObjectId antes de consultar la base
 const validarId = (id) => {
@@ -11,11 +12,8 @@ const validarId = (id) => {
   }
 };
 
-// Escapa los caracteres especiales para usar el texto dentro de una RegExp
-const escapar = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 // Lista los técnicos ordenados por nombre. Filtros opcionales:
-//   ?search=        busca por nombre
+//   ?search=        busca por nombre (sin importar mayúsculas ni acentos)
 //   ?especialidad=  pantallas | baterias | software | placa | general
 //   ?activo=        true | false (el formulario de Orden pide solo los activos)
 const listar = async (query = {}) => {
@@ -23,7 +21,7 @@ const listar = async (query = {}) => {
   const filtro = {};
 
   if (search && search.trim()) {
-    filtro.nombre = new RegExp(escapar(search.trim()), 'i');
+    filtro.nombre = regexBusqueda(search);
   }
 
   if (especialidad) {
