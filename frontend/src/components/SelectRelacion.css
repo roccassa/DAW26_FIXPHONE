@@ -1,0 +1,53 @@
+/* Estilos de SelectRelacion. Usan las variables de color de index.css */
+
+.select-relacion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.select-relacion label {
+  color: var(--text-h);
+  font-size: 16px;
+}
+
+.select-relacion select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 16px; /* evita el zoom automático en iPhone */
+  box-sizing: border-box;
+}
+
+.select-relacion select[aria-invalid='true'] {
+  border-color: #e5484d;
+}
+
+.select-relacion select:disabled {
+  opacity: 0.7;
+}
+
+.select-relacion__error {
+  color: #e5484d;
+  font-size: 14px;
+}
+
+.select-relacion__nota {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.select-relacion__reintentar {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
