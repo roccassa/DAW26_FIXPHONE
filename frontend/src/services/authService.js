@@ -23,6 +23,6 @@ export function logout(){
 }
 
 //Indica si hay un token en el almacenamiento local
-export function isLoggedIn(){
+export function hasSession(){
     return Boolean(getToken());
 }

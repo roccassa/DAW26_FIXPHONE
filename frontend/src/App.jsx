@@ -1,4 +1,5 @@
 import { Routes, Route} from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import ClientesList from './pages/ClientesList.jsx';
@@ -13,6 +14,8 @@ function Home() {
 
 function App(){
   return (
+    <>
+    <Navbar />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
@@ -26,6 +29,7 @@ function App(){
       {/* Ruta comodín: cualquier URL que no coincida con las de arriba */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }
 
