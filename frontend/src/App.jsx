@@ -7,6 +7,7 @@ import ClienteForm from './pages/ClienteForm.jsx';
 import TecnicosList from './pages/TecnicosList.jsx';
 import TecnicoForm from './pages/TecnicoForm.jsx';
 import NotFound from './pages/NotFound.jsx';
+import OrdenesList from './pages/OrdenesList.jsx';
 
 function Home() {
   return <h1>FixPhone</h1>
@@ -26,6 +27,7 @@ function App(){
       <Route path="/tecnicos" element={<TecnicosList />} />
       <Route path="/tecnicos/nuevo" element={<TecnicoForm />} />
       <Route path="/tecnicos/:id/editar" element={<TecnicoForm />} />
+      <Route path="/ordenes" element={<OrdenesList />} />
       {/* Ruta comodín: cualquier URL que no coincida con las de arriba */}
       <Route path="*" element={<NotFound />} />
     </Routes>
