@@ -1,0 +1,196 @@
+/* Estilos de las vistas de gestión (Clientes y Técnicos): listado en tabla y formulario.
+   Usan las variables de color de index.css (modo claro y oscuro). */
+
+.gestion {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.gestion--form {
+  max-width: 560px;
+}
+
+.gestion__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gestion__buscador {
+  width: 100%;
+  margin: 8px 0 16px;
+}
+
+/* Botones (también se usan en enlaces <Link className="boton">) */
+.boton {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--accent);
+}
+
+.boton--peligro {
+  border-color: #e5484d;
+  background: transparent;
+  color: #e5484d;
+}
+
+/* Campos de texto */
+.gestion input,
+.gestion select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 16px; /* 16px evita el zoom automático en iPhone */
+  box-sizing: border-box;
+}
+
+.gestion input[aria-invalid='true'],
+.gestion select[aria-invalid='true'] {
+  border-color: #e5484d;
+}
+
+/* Tabla del listado */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.tabla th {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.tabla--actualizando {
+  opacity: 0.6;
+}
+
+.tabla__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.texto-tenue {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.aviso {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(48, 164, 108, 0.12);
+  color: #30a46c;
+}
+
+/* Formulario */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  color: var(--text-h);
+  font-size: 16px;
+}
+
+.campo__error {
+  color: #e5484d;
+  font-size: 14px;
+}
+
+.campo--check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.formulario__nota {
+  margin: -8px 0 0;
+  text-align: center;
+}
+
+.formulario__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Celular: cada fila de la tabla se muestra como tarjeta */
+@media (max-width: 640px) {
+  .tabla thead {
+    display: none;
+  }
+
+  .tabla tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .tabla td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border: none;
+  }
+
+  .tabla td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-h);
+    font-weight: 600;
+  }
+
+  .tabla__acciones {
+    justify-content: stretch;
+    padding-top: 8px;
+  }
+
+  .tabla__acciones .boton {
+    flex: 1;
+    text-align: center;
+  }
+}
