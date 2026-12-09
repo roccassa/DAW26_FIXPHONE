@@ -11,6 +11,8 @@ import OrdenesList from './pages/OrdenesList.jsx';
 import OrdenDetail from './pages/OrdenDetail.jsx';
 import OrdenForm from './pages/OrdenForm.jsx';
 import Home from './pages/Home.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+
 
 function App(){
   return (
@@ -21,15 +23,18 @@ function App(){
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Register />} />
       <Route path="/clientes" element={<ClientesList />} />
-      <Route path="/clientes/nuevo" element={<ClienteForm />} />
-      <Route path="/clientes/:id/editar" element={<ClienteForm />} />
       <Route path="/tecnicos" element={<TecnicosList />} />
-      <Route path="/tecnicos/nuevo" element={<TecnicoForm />} />
-      <Route path="/tecnicos/:id/editar" element={<TecnicoForm />} />
       <Route path="/ordenes" element={<OrdenesList />} />
       <Route path="/ordenes/:id" element={<OrdenDetail />} />
+      <Route element={<ProtectedRoute />}>
+      <Route path="/clientes/nuevo" element={<ClienteForm />} />
+      <Route path="/clientes/:id/editar" element={<ClienteForm />} />
+      <Route path="/tecnicos/nuevo" element={<TecnicoForm />} />
+      <Route path="/tecnicos/:id/editar" element={<TecnicoForm />} />
       <Route path="/ordenes/nueva" element={<OrdenForm />} />
       <Route path="/ordenes/:id/editar" element={<OrdenForm />} />
+      </Route>
+      
       {/* Ruta comodín: cualquier URL que no coincida con las de arriba */}
       <Route path="*" element={<NotFound />} />
     </Routes>
