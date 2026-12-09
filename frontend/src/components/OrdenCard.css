@@ -1,0 +1,56 @@
+.orden-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+  text-align: left;
+}
+
+.orden-card__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.orden-card__folio {
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.orden-card__equipo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.orden-card__falla {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.orden-card__datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.25rem 0;
+}
+
+.orden-card__datos dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.orden-card__datos dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.orden-card__enlace {
+  margin-top: auto;
+  align-self: flex-start;
+  font-weight: 600;
+}

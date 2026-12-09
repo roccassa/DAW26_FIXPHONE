@@ -1,0 +1,30 @@
+.estado-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1f2937;
+  background: #e5e7eb;
+}
+
+.estado-badge--recibido {
+  background: #dbeafe;
+}
+
+.estado-badge--diagnostico {
+  background: #fef3c7;
+}
+
+.estado-badge--reparacion {
+  background: #fed7aa;
+}
+
+.estado-badge--listo {
+  background: #bbf7d0;
+}
+
+.estado-badge--entregado {
+  background: #e9d5ff;
+}
