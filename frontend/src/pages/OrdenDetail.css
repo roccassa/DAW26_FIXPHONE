@@ -1,0 +1,90 @@
+.orden-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  text-align: left;
+}
+
+.orden-detail__volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.orden-detail__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.orden-detail__encabezado h1 {
+  margin: 0.25rem 0 0;
+}
+
+.orden-detail__folio {
+  font-family: monospace;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.orden-detail__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.orden-detail__bloque {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.orden-detail__columnas .orden-detail__bloque {
+  margin-bottom: 0;
+}
+
+.orden-detail__bloque h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.orden-detail__bloque p {
+  margin: 0;
+}
+
+.orden-detail__nota {
+  margin-top: 0.5rem !important;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.orden-detail__bloque dl {
+  margin: 0;
+}
+
+.orden-detail__dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.orden-detail__dato:last-child {
+  border-bottom: none;
+}
+
+.orden-detail__dato dt {
+  opacity: 0.7;
+}
+
+.orden-detail__dato dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

@@ -1,23 +1,10 @@
 import { Link } from 'react-router-dom';
 import EstadoBadge from './EstadoBadge.jsx';
+import { formatoMoneda, formatoFecha } from '../utils/formato.js';
 import './OrdenCard.css';
 
-const formatoMoneda = new Intl.NumberFormat('es-MX', {
-  style: 'currency',
-  currency: 'MXN',
-});
-
-function formatoFecha(fecha) {
-  if (!fecha) return '—';
-  return new Date(fecha).toLocaleDateString('es-MX', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
 // Tarjeta con el resumen de una orden
-// Props, orden (objeto ya adaptado por ordenservice: id, folio, marca, modelo,
+// Props: orden objeto ya adaptado por ordenService: id, folio, marca, modelo,
 // falla, estado, total, fechaIngreso, cliente, tecnico
 function OrdenCard({ orden }) {
   const { id, folio, marca, modelo, falla, estado, total, fechaIngreso, cliente, tecnico } = orden;
@@ -49,7 +36,7 @@ function OrdenCard({ orden }) {
         </div>
         <div>
           <dt>Total</dt>
-          <dd>{formatoMoneda.format(total)}</dd>
+          <dd>{formatoMoneda(total)}</dd>
         </div>
       </dl>
 
