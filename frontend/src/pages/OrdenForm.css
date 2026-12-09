@@ -1,0 +1,29 @@
+/* Dos campos en una fila marca/modelo y los costos */
+.formulario__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .formulario__fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.gestion textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.gestion textarea[aria-invalid='true'] {
+  border-color: #e5484d;
+}

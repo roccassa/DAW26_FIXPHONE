@@ -88,3 +88,9 @@
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+.orden-detail__acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}

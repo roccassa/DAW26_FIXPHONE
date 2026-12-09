@@ -5,6 +5,7 @@ import Loading from '../components/Loading.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import { obtenerPorId } from '../services/ordenService.js';
 import { formatoMoneda, formatoFecha } from '../utils/formato.js';
+import './Gestion.css';
 import './OrdenDetail.css';
 
 const ESPECIALIDADES = {
@@ -25,10 +26,10 @@ function Dato({ etiqueta, valor }) {
   );
 }
 
-// Página de detalle de una orden, con los datos de su cliente y su técnico.
+// Página de detalle de una orden, con los datos de su cliente y su técnico
 function OrdenDetail() {
   const { id } = useParams();
-  // Contador para el botón Reintentar
+  // Contador para el botón "Reintentar"
   const [intento, setIntento] = useState(0);
   const [resultado, setResultado] = useState(null);
 
@@ -66,7 +67,7 @@ function OrdenDetail() {
         <ErrorMessage
           error={error}
           titulo="No se pudo cargar la orden"
-          // En un 404 reintentar no sirve la orden no existe
+          // En un 404 reintentar no sirve porque la orden no existe
           onRetry={error.status === 404 ? undefined : () => setIntento((n) => n + 1)}
         />
       )}
@@ -80,7 +81,12 @@ function OrdenDetail() {
                 {orden.marca} {orden.modelo}
               </h1>
             </div>
-            <EstadoBadge estado={orden.estado} />
+            <div className="orden-detail__acciones">
+              <EstadoBadge estado={orden.estado} />
+              <Link to={`/ordenes/${orden.id}/editar`} className="boton boton--secundario">
+                Editar
+              </Link>
+            </div>
           </header>
 
           <section className="orden-detail__bloque">
