@@ -73,22 +73,24 @@ export async function listar(params = {}) {
   };
 }
 
+// La API responde { data } o { message, data }; la orden viene en data
+
 // GET /ordenes/:id con cliente y técnico poblados
 export async function obtenerPorId(id) {
-  const orden = await apiClient.get(`/ordenes/${id}`);
-  return adaptarOrden(orden);
+  const respuesta = await apiClient.get(`/ordenes/${id}`);
+  return adaptarOrden(respuesta.data);
 }
 
 // POST /ordenes esto requiere sesión
 export async function crear(formulario) {
-  const orden = await apiClient.post('/ordenes', aDatosApi(formulario));
-  return adaptarOrden(orden);
+  const respuesta = await apiClient.post('/ordenes', aDatosApi(formulario));
+  return adaptarOrden(respuesta.data);
 }
 
 // PATCH /ordenes/:id tambien requiere sesión, apiClient.put envía PATCH
 export async function actualizar(id, formulario) {
-  const orden = await apiClient.put(`/ordenes/${id}`, aDatosApi(formulario));
-  return adaptarOrden(orden);
+  const respuesta = await apiClient.put(`/ordenes/${id}`, aDatosApi(formulario));
+  return adaptarOrden(respuesta.data);
 }
 
 // DELETE /ordenes/:id igual requiere sesión
