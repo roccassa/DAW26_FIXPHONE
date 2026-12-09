@@ -1,0 +1,96 @@
+/* Estilos compartidos por Loading, ErrorMessage y EmptyState.
+   Usan las variables de color de index.css, así respetan el modo claro y oscuro. */
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 24px auto;
+  padding: 24px 16px;
+  max-width: 560px;
+  border-radius: 8px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.estado__titulo {
+  margin: 0;
+}
+
+/* Cargando */
+.estado__spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: estado-girar 0.8s linear infinite;
+}
+
+@keyframes estado-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+.estado--error {
+  border: 1px solid #e5484d;
+  background: rgba(229, 72, 77, 0.08);
+  color: #c62a2f;
+}
+
+.estado--error .estado__titulo {
+  color: inherit;
+  font-size: 20px;
+}
+
+.estado__detalles {
+  margin: 0;
+  padding-left: 20px;
+  text-align: left;
+}
+
+/* Sin resultados */
+.estado--vacio {
+  border: 1px dashed var(--border);
+}
+
+.estado__icono {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.estado__accion {
+  margin-top: 8px;
+}
+
+.estado__boton {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.estado__boton:hover {
+  background: rgba(229, 72, 77, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  .estado--error {
+    color: #ff8589;
+  }
+}
+
+/* No animar si el usuario pidió reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .estado__spinner {
+    animation: none;
+  }
+}
