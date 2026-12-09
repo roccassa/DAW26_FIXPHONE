@@ -1,0 +1,73 @@
+/* Página 404 */
+
+.no-encontrada {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.no-encontrada__codigo {
+  margin: 0;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.no-encontrada h1 {
+  margin: 8px 0 16px;
+}
+
+.no-encontrada__ruta {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--code-bg, rgba(127, 127, 127, 0.15));
+  word-break: break-all;
+}
+
+.no-encontrada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+
+.no-encontrada__secciones {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.no-encontrada__secciones p {
+  margin: 0 0 8px;
+}
+
+.no-encontrada__secciones ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.no-encontrada__secciones a {
+  color: var(--accent);
+}
+
+/* Celular: el número más chico y los botones a todo lo ancho */
+@media (max-width: 640px) {
+  .no-encontrada {
+    padding: 32px 16px;
+  }
+
+  .no-encontrada__codigo {
+    font-size: 72px;
+  }
+
+  .no-encontrada__acciones .boton {
+    flex: 1 1 100%;
+  }
+}
