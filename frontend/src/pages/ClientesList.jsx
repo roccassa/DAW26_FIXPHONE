@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { listarClientes, eliminarCliente } from '../services/clienteService';
 import Loading from '../components/Loading.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
@@ -9,6 +9,7 @@ import './Gestion.css';
 // Vista /clientes: listado con búsqueda, editar y eliminar
 function ClientesList() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const [clientes, setClientes] = useState([]);
   const [busqueda, setBusqueda] = useState('');
@@ -18,6 +19,11 @@ function ClientesList() {
   const [eliminandoId, setEliminandoId] = useState(null);
   // Aviso que manda el formulario al guardar, ej. "Cliente creado"
   const [aviso, setAviso] = useState(location.state?.aviso || null);
+
+  // El aviso ya se leyó: se borra del historial para que no reaparezca al recargar
+  useEffect(() => {
+    if (location.state?.aviso) navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   // Cuenta las peticiones para ignorar respuestas viejas si el usuario sigue escribiendo
   const ultimaPeticion = useRef(0);
