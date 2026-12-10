@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import './Gestion.css';
+import '../pages/Gestion.css';
 import './ConfirmModal.css';
 
 // Ventana de confirmación para acciones que no se pueden deshacer
