@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import OrdenList from '../components/OrdenList.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import FilterBar from '../components/FilterBar.jsx';
@@ -16,6 +16,8 @@ const PARAMS_INICIALES = { page: 1, limit: 9, search: '', estado: '', marca: '' 
 // Página de listado de órdenes con búsqueda, filtros y paginación
 // Muestra uno de estos estados cargando, error, sin resultados o la lista
 function OrdenesList() {
+  // Mensaje que manda otra vista al volver aquí por ejemplo tras eliminar una orden
+  const { state } = useLocation();
   // Parámetros de la consulta que se envían a la API
   const [params, setParams] = useState(PARAMS_INICIALES);
   // Contador para el botón Reintentar
@@ -41,7 +43,7 @@ function OrdenesList() {
     };
   }, [params, intento]);
 
-  // Cambia un filtro y vuelve a la página 1 pero si el valor no cambio no hace nada
+  // Cambia un filtro y vuelve a la página 1. Si el valor no cambió, no hace nada
   const cambiarFiltro = useCallback((campo, valor) => {
     setParams((anterior) =>
       anterior[campo] === valor ? anterior : { ...anterior, [campo]: valor, page: 1 }
@@ -73,6 +75,8 @@ function OrdenesList() {
           Nueva orden
         </Link>
       </div>
+
+      {state?.aviso && <p className="aviso">{state.aviso}</p>}
 
       <div className="ordenes-page__herramientas">
         <SearchBar
