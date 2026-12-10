@@ -10,10 +10,7 @@ import NotFound from './pages/NotFound.jsx';
 import OrdenesList from './pages/OrdenesList.jsx';
 import OrdenDetail from './pages/OrdenDetail.jsx';
 import OrdenForm from './pages/OrdenForm.jsx';
-
-function Home() {
-  return <h1>FixPhone</h1>
-}
+import Home from './pages/Home.jsx';
 
 function App(){
   return (
@@ -36,6 +33,7 @@ function App(){
       {/* Ruta comodín: cualquier URL que no coincida con las de arriba */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <footer className="pie">FixPhone · Seguimiento de reparaciones de celulares</footer>
     </>
   );
 }

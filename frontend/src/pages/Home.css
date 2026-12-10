@@ -1,0 +1,160 @@
+/* Página de inicio */
+
+.inicio {
+  display: grid;
+  gap: 24px;
+}
+
+/* Portada */
+.inicio__portada {
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-bg), transparent 70%), var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.inicio__saludo {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.inicio__portada h1 {
+  margin: 4px 0 12px;
+  font-size: 40px;
+}
+
+.inicio__descripcion {
+  max-width: 620px;
+  font-size: 17px;
+}
+
+.inicio__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Resumen por estado */
+.inicio__bloque {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.inicio__bloque-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.inicio__bloque-encabezado h2 {
+  margin: 0;
+}
+
+.inicio__conteos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio__conteo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-suave);
+}
+
+.inicio__numero {
+  color: var(--text-h);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Accesos a las secciones */
+.inicio__titulo-secciones {
+  margin-bottom: 12px;
+}
+
+.inicio__secciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.inicio__tarjeta:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.inicio__tarjeta h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.inicio__ir {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Tableta: los conteos en 3 columnas y las secciones en una */
+@media (max-width: 900px) {
+  .inicio__conteos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .inicio__secciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  .inicio__portada {
+    padding: 24px 16px;
+  }
+
+  .inicio__portada h1 {
+    font-size: 32px;
+  }
+
+  .inicio__conteos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inicio__acciones .boton {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
