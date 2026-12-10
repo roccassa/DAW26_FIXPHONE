@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 16px 32px;
+  padding: 24px 16px 40px;
   box-sizing: border-box;
   text-align: left;
 }
@@ -67,7 +67,7 @@
   border: 1px solid var(--accent);
   border-radius: 6px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   font: inherit;
   font-size: 16px;
   text-decoration: none;

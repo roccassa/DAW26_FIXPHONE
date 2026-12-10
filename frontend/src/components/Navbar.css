@@ -1,0 +1,149 @@
+/* Barra de navegación: fija arriba al hacer scroll */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.navbar__contenido {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: var(--ancho-max);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.navbar__marca {
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* El botón "Menú" solo existe en celular */
+.navbar__menu-boton {
+  display: none;
+}
+
+.navbar__menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar__secciones,
+.navbar__sesion {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar__enlace {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar__enlace:hover {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.navbar__enlace--activo {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.navbar__usuario {
+  margin-right: 8px;
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.navbar__rol {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.navbar__salir,
+.navbar__registro,
+.navbar__menu-boton {
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar__registro {
+  margin-left: 4px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Celular: marca y botón "Menú" en una fila; el menú se despliega abajo */
+@media (max-width: 768px) {
+  .navbar__contenido {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 12px;
+  }
+
+  .navbar__menu-boton {
+    display: inline-block;
+  }
+
+  .navbar__menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 0 12px;
+  }
+
+  .navbar__menu--abierto {
+    display: flex;
+  }
+
+  .navbar__secciones,
+  .navbar__sesion {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar__sesion {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .navbar__enlace,
+  .navbar__salir,
+  .navbar__registro {
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .navbar__usuario {
+    margin: 0 0 4px;
+    text-align: center;
+  }
+
+  .navbar__registro {
+    margin-left: 0;
+  }
+}
