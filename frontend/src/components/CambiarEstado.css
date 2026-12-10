@@ -1,0 +1,100 @@
+/* Seguimiento y cambio de estado de una orden */
+
+.cambiar-estado {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.cambiar-estado h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* Pasos en una fila en computadora */
+.cambiar-estado__pasos {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cambiar-estado__paso {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-top: 3px solid rgba(128, 128, 128, 0.35);
+  font-size: 0.95rem;
+  opacity: 0.6;
+}
+
+.cambiar-estado__punto {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cambiar-estado__paso--hecho {
+  border-top-color: #30a46c;
+  opacity: 1;
+}
+
+.cambiar-estado__paso--hecho .cambiar-estado__punto {
+  border-color: #30a46c;
+  background: #30a46c;
+  color: #fff;
+}
+
+.cambiar-estado__paso--actual {
+  border-top-color: var(--accent);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.cambiar-estado__paso--actual .cambiar-estado__punto {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cambiar-estado__nota {
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Celular: los pasos uno debajo del otro y el botón a todo lo ancho */
+@media (max-width: 640px) {
+  .cambiar-estado__pasos {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cambiar-estado__paso {
+    padding: 0.35rem 0.5rem;
+    border-top: none;
+    border-left: 3px solid rgba(128, 128, 128, 0.35);
+  }
+
+  .cambiar-estado__paso--hecho {
+    border-left-color: #30a46c;
+  }
+
+  .cambiar-estado__paso--actual {
+    border-left-color: var(--accent);
+  }
+
+  .cambiar-estado .boton {
+    width: 100%;
+  }
+}

@@ -93,6 +93,14 @@ export async function actualizar(id, formulario) {
   return adaptarOrden(respuesta.data);
 }
 
+// PATCH /ordenes/:id/estado requiere sesión
+// La API solo acepta el estado siguiente (400 si no) y rechaza órdenes entregadas (409)
+// Responde la orden con cliente y técnico poblados
+export async function cambiarEstado(id, estado) {
+  const respuesta = await apiClient.put(`/ordenes/${id}/estado`, { estado });
+  return adaptarOrden(respuesta.data);
+}
+
 // DELETE /ordenes/:id igual requiere sesión
 export function eliminar(id) {
   return apiClient.delete(`/ordenes/${id}`);

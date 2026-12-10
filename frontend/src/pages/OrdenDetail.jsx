@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import EstadoBadge from '../components/EstadoBadge.jsx';
+import CambiarEstado from '../components/CambiarEstado.jsx';
 import Loading from '../components/Loading.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import { obtenerPorId } from '../services/ordenService.js';
@@ -83,11 +84,20 @@ function OrdenDetail() {
             </div>
             <div className="orden-detail__acciones">
               <EstadoBadge estado={orden.estado} />
-              <Link to={`/ordenes/${orden.id}/editar`} className="boton boton--secundario">
-                Editar
-              </Link>
+              {/* Una orden entregada ya no se puede editar (la API responde 409) */}
+              {orden.estado !== 'entregado' && (
+                <Link to={`/ordenes/${orden.id}/editar`} className="boton boton--secundario">
+                  Editar
+                </Link>
+              )}
             </div>
           </header>
+
+          {/* Al cambiar el estado se guarda la orden que respondió la API */}
+          <CambiarEstado
+            orden={orden}
+            onCambio={(actualizada) => setResultado((r) => ({ ...r, orden: actualizada }))}
+          />
 
           <section className="orden-detail__bloque">
             <h2>Falla reportada</h2>
